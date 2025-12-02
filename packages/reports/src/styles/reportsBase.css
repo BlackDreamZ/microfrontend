@@ -1,0 +1,681 @@
+/* packages/reports/src/styles/reportsBase.css */
+/* Красивый дизайн для модуля Reports по аналогии с Analytics */
+
+.reports-root {
+    min-height: 100vh;
+    color: var(--text-color, #e2e8f0);
+    background: linear-gradient(
+            135deg,
+            var(--bg-color, #0b1220) 0%,
+            color-mix(in srgb, var(--bg-color, #0b1220) 82%, var(--card-bg, #0f172a)) 100%
+    );
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== ХЕДЕР С ЗАКРУГЛЕНИЯМИ ===== */
+.reports-root .reports-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 70px;
+    padding: 0 2rem;
+    background: linear-gradient(
+            135deg,
+            var(--card-bg, #0f172a) 0%,
+            color-mix(in srgb, var(--card-bg, #0f172a) 95%, var(--btn-primary-bg, #2563eb)) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin: 1rem;
+    width: calc(100% - 2rem);
+    max-width: calc(100% - 2rem);
+}
+
+.reports-root .reports-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, var(--text-color, #e2e8f0) 0%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.reports-root .reports-header-subtitle {
+    opacity: 0.7;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-left: 8px;
+    color: var(--text-color, #e2e8f0) !important;
+    -webkit-text-fill-color: var(--text-color, #e2e8f0) !important;
+    background: none !important;
+}
+
+/* ===== ОСНОВНОЙ МАКЕТ ===== */
+.reports-root .reports-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: calc(100vh - 70px);
+    padding: 0 1rem 1rem 1rem;
+}
+
+.reports-root .reports-layout.with-sidebar {
+    grid-template-columns: 280px 1fr;
+    gap: 1rem;
+}
+
+/* ===== САЙДБАР С ПЛАВНЫМИ АНИМАЦИЯМИ ===== */
+.reports-root .reports-sidebar {
+    padding: 1.5rem 1rem;
+    border-radius: 20px;
+    background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 97%, var(--btn-primary-bg, #2563eb)) 0%,
+            var(--card-bg, #0f172a) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    box-shadow:
+            8px 0 30px rgba(0, 0, 0, 0.15),
+            0 0 0 1px color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    backdrop-filter: blur(15px);
+    overflow-y: auto;
+    max-height: calc(100vh - 90px);
+    position: sticky;
+    top: 90px;
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Плавное исчезновение сайдбара */
+.reports-root .reports-layout:not(.with-sidebar) .reports-sidebar {
+    opacity: 0;
+    transform: translateX(-20px);
+    pointer-events: none;
+}
+
+/* ===== КОНТЕНТ БЕЗ ПРЫГАЮЩИХ ЭФФЕКТОВ ===== */
+.reports-root .reports-content {
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: calc(100vh - 90px);
+}
+
+.reports-root .reports-layout:not(.with-sidebar) .reports-content {
+    grid-column: 1 / -1;
+}
+
+.reports-root .reports-content > * {
+    background: var(--card-bg, #0f172a);
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 90%, transparent);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.15),
+            0 0 0 1px color-mix(in srgb, var(--hover-bg, #1e293b) 30%, transparent);
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    min-height: 400px;
+}
+
+.reports-root .reports-content > *:hover {
+    box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.2),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent);
+}
+
+/* ===== КАРТОЧКИ ===== */
+.reports-card {
+    animation: cardAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.reports-card-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    padding-bottom: 1rem;
+}
+
+.reports-card-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-color, #e2e8f0) 0%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.reports-card-subtitle {
+    margin: 0;
+    opacity: 0.7;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color, #e2e8f0);
+    -webkit-text-fill-color: var(--text-color, #e2e8f0);
+    background: none;
+}
+
+/* ===== КНОПКИ ===== */
+.reports-root .reports-button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    background: linear-gradient(
+            135deg,
+            var(--btn-primary-bg, #2563eb) 0%,
+            color-mix(in srgb, var(--btn-primary-bg, #2563eb) 85%, var(--card-bg, #0f172a)) 100%
+    );
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.reports-root .reports-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.reports-root .reports-button:hover {
+    box-shadow:
+            0 8px 20px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 50%, transparent);
+}
+
+.reports-root .reports-button:hover::before {
+    left: 100%;
+}
+
+.reports-root .reports-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.reports-root .reports-button.secondary {
+    border-color: color-mix(in srgb, var(--btn-secondary-bg, #64748b) 40%, transparent);
+    background: linear-gradient(
+            135deg,
+            var(--btn-secondary-bg, #64748b) 0%,
+            color-mix(in srgb, var(--btn-secondary-bg, #64748b) 85%, var(--card-bg, #0f172a)) 100%
+    );
+}
+
+/* ===== ИНПУТЫ ===== */
+.reports-root .reports-input {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 80%, var(--hover-bg, #1e293b));
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 96%, transparent);
+    color: var(--text-color, #e2e8f0);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 300px;
+}
+
+.reports-root .reports-input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 60%, transparent);
+    box-shadow:
+            0 0 0 3px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent),
+            0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.reports-root .reports-input::placeholder {
+    color: color-mix(in srgb, var(--text-color, #e2e8f0) 50%, transparent);
+}
+
+/* ===== САЙДБАР НАВИГАЦИЯ ===== */
+.reports-root .reports-sidebar nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.reports-root .reports-sidebar nav a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text-color, #e2e8f0);
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 88%, var(--hover-bg, #1e293b));
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 92%, transparent);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.reports-root .reports-sidebar nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s;
+}
+
+.reports-root .reports-sidebar nav a:hover {
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 25%, transparent);
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    box-shadow:
+            0 8px 25px rgba(0, 0, 0, 0.2),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent);
+}
+
+.reports-root .reports-sidebar nav a:hover::before {
+    left: 100%;
+}
+
+.reports-root .reports-sidebar nav a.active {
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 50%, transparent);
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 94%, var(--btn-primary-bg, #2563eb)) 0%,
+            color-mix(in srgb, var(--btn-primary-bg, #2563eb) 15%, transparent) 100%
+    );
+    box-shadow:
+            0 10px 30px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent);
+    font-weight: 600;
+}
+
+.reports-root .reports-current-path {
+    margin-top: 1.5rem;
+    padding: 12px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+}
+
+/* ===== СЕТКИ И СТАТИСТИКА ===== */
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.reports-stat {
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 85%, var(--hover-bg, #1e293b));
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, transparent) 0%,
+            color-mix(in srgb, var(--hover-bg, #1e293b) 10%, transparent) 100%
+    );
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.reports-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.6s;
+}
+
+.reports-stat:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.reports-stat:hover::before {
+    left: 100%;
+}
+
+.reports-stat-label {
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.reports-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--text-color, #e2e8f0) 0%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== ПАНЕЛЬ ИНСТРУМЕНТОВ ===== */
+.reports-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ===== СПИСКИ ===== */
+.reports-root .reports-list {
+    margin-top: 1rem;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.reports-root .reports-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 96%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 88%, var(--hover-bg, #1e293b));
+    transition: all 0.2s ease;
+    animation: listItemAppear 0.4s ease both;
+}
+
+.reports-root .reports-list-item:hover {
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 15%, transparent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.reports-root .reports-list-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f97316;
+    box-shadow:
+            0 0 0 3px color-mix(in srgb, #f97316 30%, transparent),
+            0 2px 8px color-mix(in srgb, #f97316 40%, transparent);
+    flex-shrink: 0;
+    animation: pulseDot 2s infinite;
+}
+
+/* ===== СООБЩЕНИЯ ===== */
+.reports-help-text {
+    opacity: 0.7;
+    margin: 1rem 0 0 0;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+.reports-error {
+    color: #f87171;
+    margin: 1rem 0 0 0;
+    padding: 12px 16px;
+    background: color-mix(in srgb, #f87171 10%, transparent);
+    border: 1px solid color-mix(in srgb, #f87171 30%, transparent);
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* ===== ПУСТЫЕ СОСТОЯНИЯ ===== */
+.reports-empty {
+    border: 2px dashed color-mix(in srgb, var(--card-bg, #0f172a) 70%, var(--hover-bg, #1e293b));
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 98%, transparent);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    opacity: 0.9;
+    transition: all 0.3s ease;
+}
+
+.reports-empty:hover {
+    border-color: color-mix(in srgb, #f97316 50%, transparent);
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 8%, transparent);
+}
+
+.reports-empty-title {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.reports-empty-subtitle {
+    opacity: 0.8;
+    font-size: 0.95rem;
+}
+
+/* ===== СТРАНИЦА 1 - СЧЕТЧИК ===== */
+.reports-page-one-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.reports-page-one-counter {
+    min-width: 280px;
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 85%, var(--hover-bg, #1e293b));
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, transparent) 0%,
+            color-mix(in srgb, var(--hover-bg, #1e293b) 10%, transparent) 100%
+    );
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.reports-page-one-counter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.1), transparent);
+    transition: left 0.8s;
+}
+
+.reports-page-one-counter:hover {
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.2),
+            0 0 0 1px color-mix(in srgb, #f97316 30%, transparent);
+}
+
+.reports-page-one-counter:hover::before {
+    left: 100%;
+}
+
+.reports-page-one-label {
+    opacity: 0.8;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.reports-page-one-value {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 50%, #fdba74 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(249, 115, 22, 0.3);
+}
+
+.reports-page-one-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.reports-page-one-actions .reports-button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+    border-color: color-mix(in srgb, #f97316 50%, transparent);
+}
+
+.reports-page-one-actions .reports-button:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    box-shadow:
+            0 15px 30px color-mix(in srgb, #f97316 30%, transparent),
+            0 0 0 1px color-mix(in srgb, #f97316 50%, transparent);
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes cardAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes listItemAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        box-shadow:
+                0 0 0 3px color-mix(in srgb, #f97316 30%, transparent),
+                0 2px 8px color-mix(in srgb, #f97316 40%, transparent);
+    }
+    50% {
+        box-shadow:
+                0 0 0 5px color-mix(in srgb, #f97316 20%, transparent),
+                0 4px 15px color-mix(in srgb, #f97316 30%, transparent);
+    }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1024px) {
+    .reports-root .reports-layout.with-sidebar {
+        grid-template-columns: 240px 1fr;
+    }
+
+    .reports-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .reports-root .reports-layout.with-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-root .reports-sidebar {
+        position: fixed;
+        top: 90px;
+        left: 1rem;
+        right: 1rem;
+        height: auto;
+        max-height: 70vh;
+        z-index: 90;
+    }
+
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-root .reports-header {
+        padding: 0 1rem;
+        margin: 0.5rem;
+        width: calc(100% - 1rem);
+    }
+
+    .reports-root .reports-content > * {
+        padding: 1.5rem;
+    }
+
+    .reports-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reports-toolbar .reports-input,
+    .reports-toolbar .reports-button {
+        width: 100%;
+        max-width: none;
+    }
+
+    .reports-page-one-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .reports-page-one-counter {
+        min-width: auto;
+        text-align: center;
+    }
+
+    .reports-page-one-value {
+        font-size: 3rem;
+    }
+
+    .reports-page-one-actions {
+        justify-content: center;
+    }
+
+    .reports-page-one-actions .reports-button {
+        flex: 1;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .reports-card-title {
+        font-size: 1.5rem;
+    }
+
+    .reports-stat-value {
+        font-size: 2rem;
+    }
+
+    .reports-root .reports-header-title {
+        font-size: 1.2rem;
+    }
+
+    .reports-root .reports-header-subtitle {
+        font-size: 0.8rem;
+    }
+}

@@ -1,0 +1,111 @@
+.page-one-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.page-one-counter {
+    min-width: 280px;
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 85%, var(--hover-bg, #1e293b));
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, transparent) 0%,
+            color-mix(in srgb, var(--hover-bg, #1e293b) 10%, transparent) 100%
+    );
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-one-counter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+    transition: left 0.8s;
+}
+
+.page-one-counter:hover {
+    transform: translateY(-3px);
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.2),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent);
+}
+
+.page-one-counter:hover::before {
+    left: 100%;
+}
+
+.page-one-label {
+    opacity: 0.8;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.page-one-value {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+}
+
+.page-one-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.page-one-actions .analytics-button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    border-color: color-mix(in srgb, #10b981 50%, transparent);
+}
+
+.page-one-actions .analytics-button:hover {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+            0 15px 30px color-mix(in srgb, #10b981 30%, transparent),
+            0 0 0 1px color-mix(in srgb, #10b981 50%, transparent);
+}
+
+@media (max-width: 768px) {
+    .page-one-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .page-one-counter {
+        min-width: auto;
+        text-align: center;
+    }
+
+    .page-one-value {
+        font-size: 3rem;
+    }
+
+    .page-one-actions {
+        justify-content: center;
+    }
+
+    .page-one-actions .analytics-button {
+        flex: 1;
+        max-width: 200px;
+    }
+}

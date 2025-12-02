@@ -1,0 +1,511 @@
+.analytics-root {
+    min-height: 100vh;
+    color: var(--text-color, #e2e8f0);
+    background: linear-gradient(
+            135deg,
+            var(--bg-color, #0b1220) 0%,
+            color-mix(in srgb, var(--bg-color, #0b1220) 82%, var(--card-bg, #0f172a)) 100%
+    );
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.analytics-root .analytics-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 70px;
+    padding: 0 2rem;
+    background: linear-gradient(
+            135deg,
+            var(--card-bg, #0f172a) 0%,
+            color-mix(in srgb, var(--card-bg, #0f172a) 95%, var(--btn-primary-bg, #2563eb)) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin: 1rem;
+    width: calc(100% - 2rem);
+    max-width: calc(100% - 2rem);
+}
+
+.analytics-root .analytics-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, var(--text-color, #e2e8f0) 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.analytics-root .analytics-header-subtitle {
+    opacity: 0.7;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-left: 8px;
+    color: var(--text-color, #e2e8f0) !important;
+    -webkit-text-fill-color: var(--text-color, #e2e8f0) !important;
+    background: none !important;
+}
+
+.analytics-root .analytics-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: calc(100vh - 70px);
+    padding: 0 1rem 1rem 1rem;
+}
+
+.analytics-root .analytics-layout.with-sidebar {
+    grid-template-columns: 280px 1fr;
+    gap: 1rem;
+}
+
+.analytics-root .analytics-sidebar {
+    padding: 1.5rem 1rem;
+    border-radius: 20px;
+    background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 97%, var(--btn-primary-bg, #2563eb)) 0%,
+            var(--card-bg, #0f172a) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    box-shadow:
+            8px 0 30px rgba(0, 0, 0, 0.15),
+            0 0 0 1px color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    backdrop-filter: blur(15px);
+    overflow-y: auto;
+    max-height: calc(100vh - 90px);
+    position: sticky;
+    top: 90px;
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.analytics-root .analytics-layout:not(.with-sidebar) .analytics-sidebar {
+    opacity: 0;
+    transform: translateX(-20px);
+    pointer-events: none;
+}
+
+.analytics-root .analytics-content {
+    padding: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: calc(100vh - 90px);
+}
+
+.analytics-root .analytics-layout:not(.with-sidebar) .analytics-content {
+    grid-column: 1 / -1;
+}
+
+.analytics-root .analytics-content > * {
+    background: var(--card-bg, #0f172a);
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 90%, transparent);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.15),
+            0 0 0 1px color-mix(in srgb, var(--hover-bg, #1e293b) 30%, transparent);
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    min-height: 400px;
+}
+
+.analytics-root .analytics-content > *:hover {
+    box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.2),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent);
+}
+
+.analytics-card {
+    animation: cardAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.analytics-card-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    padding-bottom: 1rem;
+}
+
+.analytics-card-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-color, #e2e8f0) 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.analytics-card-subtitle {
+    margin: 0;
+    opacity: 0.7;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-color, #e2e8f0);
+    -webkit-text-fill-color: var(--text-color, #e2e8f0);
+    background: none;
+}
+
+.analytics-root .analytics-button {
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    background: linear-gradient(
+            135deg,
+            var(--btn-primary-bg, #2563eb) 0%,
+            color-mix(in srgb, var(--btn-primary-bg, #2563eb) 85%, var(--card-bg, #0f172a)) 100%
+    );
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-root .analytics-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.analytics-root .analytics-button:hover {
+    box-shadow:
+            0 8px 20px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 50%, transparent);
+}
+
+.analytics-root .analytics-button:hover::before {
+    left: 100%;
+}
+
+.analytics-root .analytics-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.analytics-root .analytics-button.secondary {
+    border-color: color-mix(in srgb, var(--btn-secondary-bg, #64748b) 40%, transparent);
+    background: linear-gradient(
+            135deg,
+            var(--btn-secondary-bg, #64748b) 0%,
+            color-mix(in srgb, var(--btn-secondary-bg, #64748b) 85%, var(--card-bg, #0f172a)) 100%
+    );
+}
+
+.analytics-root .analytics-input {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 80%, var(--hover-bg, #1e293b));
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 96%, transparent);
+    color: var(--text-color, #e2e8f0);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 300px;
+}
+
+.analytics-root .analytics-input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 60%, transparent);
+    box-shadow:
+            0 0 0 3px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent),
+            0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.analytics-root .analytics-input::placeholder {
+    color: color-mix(in srgb, var(--text-color, #e2e8f0) 50%, transparent);
+}
+
+.analytics-root .analytics-sidebar nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.analytics-root .analytics-sidebar nav a {
+    display: block;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text-color, #e2e8f0);
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 88%, var(--hover-bg, #1e293b));
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 92%, transparent);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-root .analytics-sidebar nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s;
+}
+
+.analytics-root .analytics-sidebar nav a:hover {
+    /* transform: translateX(4px) translateY(-1px); - УБИРАЕМ ПРЫГАНИЕ */
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 25%, transparent);
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    box-shadow:
+            0 8px 25px rgba(0, 0, 0, 0.2),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent);
+}
+
+.analytics-root .analytics-sidebar nav a:hover::before {
+    left: 100%;
+}
+
+.analytics-root .analytics-sidebar nav a.active {
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 50%, transparent);
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 94%, var(--btn-primary-bg, #2563eb)) 0%,
+            color-mix(in srgb, var(--btn-primary-bg, #2563eb) 15%, transparent) 100%
+    );
+    box-shadow:
+            0 10px 30px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent);
+    font-weight: 600;
+}
+
+.analytics-root .analytics-current-path {
+    margin-top: 1.5rem;
+    padding: 12px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+}
+
+.analytics-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.analytics-stat {
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 85%, var(--hover-bg, #1e293b));
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, transparent) 0%,
+            color-mix(in srgb, var(--hover-bg, #1e293b) 10%, transparent) 100%
+    );
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.6s;
+}
+
+.analytics-stat:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.analytics-stat:hover::before {
+    left: 100%;
+}
+
+.analytics-stat-label {
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.analytics-stat-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--text-color, #e2e8f0) 0%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.analytics-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.analytics-root .analytics-list {
+    margin-top: 1rem;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.analytics-root .analytics-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 96%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 88%, var(--hover-bg, #1e293b));
+    transition: all 0.2s ease;
+    animation: listItemAppear 0.4s ease both;
+}
+
+.analytics-root .analytics-list-item:hover {
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 15%, transparent);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.analytics-root .analytics-list-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--btn-primary-bg, #2563eb);
+    box-shadow:
+            0 0 0 3px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent),
+            0 2px 8px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    flex-shrink: 0;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes cardAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes listItemAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        box-shadow:
+                0 0 0 3px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent),
+                0 2px 8px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    }
+    50% {
+        box-shadow:
+                0 0 0 5px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent),
+                0 4px 15px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent);
+    }
+}
+
+@media (max-width: 1024px) {
+    .analytics-root .analytics-layout.with-sidebar {
+        grid-template-columns: 240px 1fr;
+    }
+
+    .analytics-home-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .analytics-root .analytics-layout.with-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-root .analytics-sidebar {
+        position: fixed;
+        top: 90px;
+        left: 1rem;
+        right: 1rem;
+        height: auto;
+        max-height: 70vh;
+        z-index: 90;
+    }
+
+    .analytics-home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-root .analytics-header {
+        padding: 0 1rem;
+        margin: 0.5rem;
+        width: calc(100% - 1rem);
+    }
+
+    .analytics-root .analytics-content > * {
+        padding: 1.5rem;
+    }
+
+    .analytics-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .analytics-toolbar .analytics-input,
+    .analytics-toolbar .analytics-button {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .analytics-card-title {
+        font-size: 1.5rem;
+    }
+
+    .analytics-stat-value {
+        font-size: 2rem;
+    }
+
+    .analytics-root .analytics-header-title {
+        font-size: 1.2rem;
+    }
+
+    .analytics-root .analytics-header-subtitle {
+        font-size: 0.8rem;
+    }
+}

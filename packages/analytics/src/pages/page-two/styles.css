@@ -1,0 +1,52 @@
+.analytics-page-two { }
+
+.analytics-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.analytics-empty {
+    border: 1px dashed color-mix(in srgb, var(--card-bg) 80%, var(--hover-bg));
+    background: color-mix(in srgb, var(--card-bg) 95%, transparent);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.analytics-empty-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.analytics-empty-subtitle {
+    opacity: 0.8;
+}
+
+.analytics-list {
+    margin-top: 8px;
+    padding-left: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.analytics-list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--card-bg) 94%, transparent);
+    border: 1px solid color-mix(in srgb, var(--card-bg) 88%, var(--hover-bg));
+}
+
+.analytics-list-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--btn-primary-bg);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-primary-bg) 30%, transparent);
+}

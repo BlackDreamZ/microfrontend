@@ -1,0 +1,151 @@
+.analytics-charts-demo {
+    background: linear-gradient(
+            135deg,
+            var(--card-bg, #0f172a) 0%,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, #6366f1) 100%
+    ) !important;
+    border: 1px solid color-mix(in srgb, #6366f1 20%, transparent) !important;
+}
+
+.charts-intro {
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    margin-bottom: 2rem;
+}
+
+.charts-intro h3 {
+    margin: 0 0 1rem 0;
+    color: var(--text-color, #e2e8f0);
+    font-size: 1.3rem;
+}
+
+.charts-intro p {
+    margin: 0 0 1rem 0;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.install-code {
+    display: block;
+    background: var(--card-bg, #0f172a);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 0.9rem;
+    color: #10b981;
+    overflow-x: auto;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.chart-container {
+    background: var(--card-bg, #0f172a);
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    border-color: color-mix(in srgb, #6366f1 30%, transparent);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.15);
+    transform: translateY(-2px);
+}
+
+.chart-container h4 {
+    margin: 0 0 1rem 0;
+    color: var(--text-color, #e2e8f0);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Кастомный тултип */
+.custom-tooltip {
+    background: var(--card-bg, #0f172a);
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tooltip-label {
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--text-color, #e2e8f0);
+    border-bottom: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    padding-bottom: 0.5rem;
+}
+
+.tooltip-item {
+    margin: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.charts-info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 15%, transparent);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 30%, transparent);
+}
+
+.charts-info h3 {
+    margin: 0 0 1rem 0;
+    color: var(--text-color, #e2e8f0);
+    font-size: 1.2rem;
+}
+
+.charts-info ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.charts-info li {
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.charts-info strong {
+    color: #6366f1;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .chart-container {
+        padding: 1rem;
+    }
+
+    .charts-intro {
+        padding: 1rem;
+    }
+
+    .install-code {
+        font-size: 0.8rem;
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container h4 {
+        font-size: 1rem;
+    }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "microfrontend-app",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+    "scripts": {
+        "// ======================= DEVELOPMENT =======================": "",
+        "dev:shared:types": "npm run type-check:watch -w @mf/shared",
+        "dev:shell": "npm run start -w @mf/shell",
+        "dev:dashboard": "npm run start -w @mf/dashboard",
+        "dev:analytics": "npm run start -w @mf/analytics",
+        "dev:reports": "npm run start -w @mf/reports",
+
+        "// ========== QUICK START ==========": "",
+        "start": "npm run start:minimal",
+        "start:minimal": "concurrently \"npm run dev:shared:types\" \"npm run dev:shell\" \"npm run dev:dashboard\"",
+        "start:all": "concurrently \"npm run dev:shared:types\" \"npm run dev:shell\" \"npm run dev:dashboard\" \"npm run dev:analytics\" \"npm run dev:reports\"",
+
+        "// ======================= BUILD =======================": "",
+        "build": "npm run build:all",
+        "build:all": "npm run build -w @mf/shared && npm run build -w @mf/shell && npm run build -w @mf/dashboard && npm run build -w @mf/analytics && npm run build -w @mf/reports",
+
+        "// ======================= QUALITY =======================": "",
+        "type-check": "npm run type-check -ws",
+        "lint": "npm run lint -ws",
+        "format": "npm run format -ws",
+        "type-check:all": "npm run type-check -w @mf/shared && npm run type-check -w @mf/shell && npm run type-check -w @mf/dashboard && npm run type-check -w @mf/analytics && npm run type-check -w @mf/reports",
+        "lint:all": "npm run lint -w @mf/shell && npm run lint -w @mf/dashboard && npm run lint -w @mf/analytics && npm run lint -w @mf/reports",
+
+        "// ======================= CI/CD =======================": "",
+        "ci:test": "npm run type-check:all && npm run lint:all",
+        "ci:build": "npm run type-check:all && npm run build:all",
+
+        "// ======================= MAINTENANCE =======================": "",
+        "clean": "npm run clean -ws || true",
+        "clean:all": "rm -rf node_modules packages/*/dist"
+    },
+  "devDependencies": {
+    "@types/react-dom": "^18.2.0",
+    "concurrently": "^9.2.1",
+    "dotenv": "^17.2.3",
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.2.0"
+  }
+}

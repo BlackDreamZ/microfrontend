@@ -1,0 +1,25 @@
+{
+    // базовые настройки для всех пакетов (target, module, lib, paths и т.п.)
+    "extends": "../../tsconfig.base.json",
+    "compilerOptions": {
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "baseUrl": ".",
+        "composite": true,
+
+        // алиасы именно для этого пакета
+        "paths": {
+            // импорт вида `import { ... } from "@mf/shared"`
+            "@mf/shared": ["../shared/src"],
+            "@mf/shared/*": ["../shared/src/*"]
+        }
+    },
+
+    // говорим TS, что этот пакет зависит от packages/shared
+    // это нужно для инкрементальных сборок и чтобы `tsc -b` знал порядок
+    "references": [
+        { "path": "../shared" }
+    ],
+    "include": ["src/**/*"],
+    "exclude": ["dist", "node_modules"]
+}

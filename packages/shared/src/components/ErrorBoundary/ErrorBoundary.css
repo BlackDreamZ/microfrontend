@@ -1,0 +1,252 @@
+.error-boundary {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding: 2rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.error-boundary-content {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.15),
+            0 0 0 1px color-mix(in srgb, var(--hover-bg) 30%, transparent);
+    max-width: 600px;
+    width: 100%;
+    border: 1px solid color-mix(in srgb, var(--btn-danger-bg) 20%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+.error-boundary-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    justify-content: center;
+}
+
+.error-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.error-boundary-header h2 {
+    color: var(--btn-danger-bg);
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.error-boundary-description {
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.error-details {
+    margin: 1.5rem 0;
+    text-align: left;
+    border: 1px solid color-mix(in srgb, var(--hover-bg) 50%, transparent);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.error-details summary {
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    background: color-mix(in srgb, var(--hover-bg) 30%, transparent);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.error-details summary:hover {
+    background: color-mix(in srgb, var(--hover-bg) 40%, transparent);
+}
+
+.error-message {
+    color: var(--btn-danger-bg);
+    font-weight: bold;
+    margin: 1rem;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--btn-danger-bg) 8%, transparent);
+    border-radius: 8px;
+    border-left: 4px solid var(--btn-danger-bg);
+}
+
+.error-stack {
+    background: color-mix(in srgb, var(--hover-bg) 20%, transparent);
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 1rem;
+    font-family: 'Monaco', 'Consolas', monospace;
+    border: 1px solid color-mix(in srgb, var(--hover-bg) 40%, transparent);
+}
+
+.component-stack-details {
+    margin: 1rem;
+    border: 1px solid color-mix(in srgb, var(--hover-bg) 40%, transparent);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.component-stack-details summary {
+    padding: 0.75rem 1rem;
+    background: color-mix(in srgb, var(--hover-bg) 20%, transparent);
+    font-size: 0.9rem;
+}
+
+.error-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.error-retry-btn {
+    background: linear-gradient(135deg, var(--btn-primary-bg) 0%, #4ecdc4 100%);
+    color: var(--btn-text);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.error-retry-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--btn-primary-bg) 30%, transparent);
+}
+
+.error-retry-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.error-reload-btn {
+    background: color-mix(in srgb, var(--btn-secondary-bg) 20%, transparent);
+    color: var(--text-color);
+    border: 1px solid color-mix(in srgb, var(--btn-secondary-bg) 40%, transparent);
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.error-reload-btn:hover {
+    background: color-mix(in srgb, var(--btn-secondary-bg) 30%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--btn-secondary-bg) 20%, transparent);
+}
+
+.error-home-btn {
+    background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.error-home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px color-mix(in srgb, #6c757d 30%, transparent);
+}
+
+.error-help {
+    margin: 2rem 0 1rem 0;
+    padding: 1.5rem;
+    background: color-mix(in srgb, var(--hover-bg) 15%, transparent);
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg) 30%, transparent);
+}
+
+.error-help h4 {
+    margin: 0 0 1rem 0;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+.error-help ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.error-help li {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.retry-info {
+    text-align: center;
+    padding: 0.75rem;
+    background: color-mix(in srgb, var(--btn-primary-bg) 10%, transparent);
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--btn-primary-bg) 20%, transparent);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .error-boundary {
+        padding: 1rem;
+    }
+
+    .error-boundary-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .error-boundary-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .error-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .error-retry-btn,
+    .error-reload-btn,
+    .error-home-btn {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .error-boundary-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .error-boundary-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .error-details summary {
+        padding: 0.75rem 1rem;
+    }
+}

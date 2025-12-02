@@ -1,0 +1,154 @@
+.reports-crash-demo {
+    background: linear-gradient(
+            135deg,
+            var(--card-bg, #0f172a) 0%,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, #dc2626) 100%
+    ) !important;
+    border: 1px solid color-mix(in srgb, #dc2626 20%, transparent) !important;
+}
+
+.crash-demo-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #fef3c7 0%, #fef3c7 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    color: #92400e;
+}
+
+.warning-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.warning-content h3 {
+    margin: 0 0 0.5rem 0;
+    color: #92400e;
+    font-size: 1.2rem;
+}
+
+.warning-content p {
+    margin: 0;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.crash-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.crash-demo-card {
+    background: color-mix(in srgb, var(--card-bg, #0f172a) 96%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.crash-demo-card:hover {
+    border-color: color-mix(in srgb, #dc2626 30%, transparent);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.15);
+}
+
+.crash-demo-card h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-color, #e2e8f0);
+}
+
+.crash-demo-card p {
+    margin: 0;
+    opacity: 0.8;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    flex: 1;
+}
+
+/* Стили для кнопок с разными типами опасности */
+.reports-button.danger {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    border-color: color-mix(in srgb, #dc2626 50%, transparent);
+}
+
+.reports-button.danger:hover {
+    background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+    box-shadow: 0 8px 20px color-mix(in srgb, #dc2626 30%, transparent);
+}
+
+.reports-button.warning {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    border-color: color-mix(in srgb, #d97706 50%, transparent);
+}
+
+.reports-button.warning:hover {
+    background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+    box-shadow: 0 8px 20px color-mix(in srgb, #d97706 30%, transparent);
+}
+
+.error-boundary-placeholder {
+    padding: 1rem;
+    background: color-mix(in srgb, #dc2626 10%, transparent);
+    border: 1px dashed color-mix(in srgb, #dc2626 40%, transparent);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.crash-demo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+}
+
+.demo-info {
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 40%, transparent);
+}
+
+.demo-info p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .crash-demo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .crash-demo-warning {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .warning-icon {
+        align-self: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .crash-demo-card {
+        padding: 1rem;
+    }
+
+    .crash-demo-card h4 {
+        font-size: 1rem;
+    }
+}

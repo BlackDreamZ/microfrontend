@@ -1,0 +1,55 @@
+.dashboard-app {
+    min-height: 100vh;
+    background: var(--bg-color);
+    color: var(--text-color);
+    position: relative;
+    background: linear-gradient(135deg, var(--bg-color) 0%, color-mix(in srgb, var(--bg-color) 80%, var(--card-bg)) 100%);
+}
+
+/* Контент всегда на своем месте */
+.dashboard-content-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0; /* Изначально без отступа */
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Когда сайдбар открыт - сдвигаем контент */
+.dashboard-app.sidebar-open .dashboard-content-wrapper {
+    margin-left: 280px;
+}
+
+.dashboard-main {
+    flex: 1;
+    padding: 2rem;
+    background: transparent;
+}
+
+.loading-fallback {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg) 50%, transparent);
+}
+
+@media (max-width: 768px) {
+    .dashboard-app.sidebar-open .dashboard-content-wrapper {
+        margin-left: 260px;
+    }
+
+    .dashboard-main {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .dashboard-app.sidebar-open .dashboard-content-wrapper {
+        margin-left: 240px;
+    }
+}

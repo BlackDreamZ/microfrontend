@@ -1,0 +1,230 @@
+.shell-error {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-color) 0%, color-mix(in srgb, var(--bg-color) 80%, #ff6b6b) 100%);
+    color: var(--text-color);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.shell-error::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+            radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--btn-danger-bg) 8%, transparent) 0%, transparent 40%),
+            radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--btn-danger-bg) 6%, transparent) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.shell-error-content {
+    text-align: center;
+    max-width: 500px;
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.15),
+            0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid color-mix(in srgb, var(--card-bg) 85%, var(--btn-danger-bg));
+    position: relative;
+    z-index: 1;
+    animation: errorAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.shell-error-content h2 {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--btn-danger-bg) 0%, #ff6b6b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.shell-error-content h2::before {
+    content: '⚠️';
+    font-size: 2rem;
+}
+
+.shell-error-content p {
+    margin-bottom: 2rem;
+    opacity: 0.8;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+.shell-error-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.shell-error-actions button {
+    padding: 0.875rem 2rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 160px;
+    position: relative;
+    overflow: hidden;
+}
+
+.shell-error-actions button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.shell-error-actions button:hover::before {
+    left: 100%;
+}
+
+.shell-error-actions button:first-child {
+    background: linear-gradient(135deg, var(--btn-primary-bg) 0%, color-mix(in srgb, var(--btn-primary-bg) 80%, #4ecdc4) 100%);
+    color: var(--btn-text);
+    box-shadow:
+            0 8px 25px color-mix(in srgb, var(--btn-primary-bg) 40%, transparent),
+            0 2px 4px color-mix(in srgb, var(--btn-primary-bg) 20%, transparent);
+}
+
+.shell-error-actions button:first-child:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+            0 12px 35px color-mix(in srgb, var(--btn-primary-bg) 50%, transparent),
+            0 4px 8px color-mix(in srgb, var(--btn-primary-bg) 30%, transparent);
+}
+
+.shell-error-actions button:last-child {
+    background: linear-gradient(135deg, var(--btn-secondary-bg) 0%, color-mix(in srgb, var(--btn-secondary-bg) 80%, #a8a8a8) 100%);
+    color: var(--btn-text);
+    box-shadow:
+            0 8px 25px color-mix(in srgb, var(--btn-secondary-bg) 30%, transparent),
+            0 2px 4px color-mix(in srgb, var(--btn-secondary-bg) 20%, transparent);
+}
+
+.shell-error-actions button:last-child:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+            0 12px 35px color-mix(in srgb, var(--btn-secondary-bg) 40%, transparent),
+            0 4px 8px color-mix(in srgb, var(--btn-secondary-bg) 30%, transparent);
+}
+
+.error-details {
+    margin: 1.5rem 0;
+    text-align: left;
+    background: color-mix(in srgb, var(--hover-bg) 30%, transparent);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.error-details summary {
+    cursor: pointer;
+    padding: 1rem 1.5rem;
+    background: color-mix(in srgb, var(--btn-danger-bg) 10%, transparent);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    list-style: none;
+    position: relative;
+}
+
+.error-details summary::after {
+    content: '▶';
+    position: absolute;
+    right: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.error-details[open] summary::after {
+    transform: rotate(90deg);
+}
+
+.error-details summary:hover {
+    background: color-mix(in srgb, var(--btn-danger-bg) 15%, transparent);
+}
+
+.error-details pre {
+    background: color-mix(in srgb, var(--card-bg) 95%, transparent);
+    padding: 1.5rem;
+    border-radius: 0 0 12px 12px;
+    margin: 0;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    border-top: 1px solid color-mix(in srgb, var(--hover-bg) 50%, transparent);
+}
+
+/* Анимации */
+@keyframes errorAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.shell-error-content {
+    animation: errorAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .shell-error {
+        padding: 1rem;
+    }
+
+    .shell-error-content {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+    }
+
+    .shell-error-actions {
+        flex-direction: column;
+    }
+
+    .shell-error-actions button {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .shell-error-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .error-details summary {
+        padding: 0.875rem 1rem;
+    }
+
+    .error-details pre {
+        padding: 1rem;
+    }
+}

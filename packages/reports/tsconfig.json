@@ -1,0 +1,28 @@
+{
+    // берем общие правила из корня монорепы
+    "extends": "../../tsconfig.base.json",
+
+    "compilerOptions": {
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "baseUrl": ".",
+        // включаем режим проектных ссылок (как и в остальных пакетах)
+        "composite": true,
+
+        // алиасы
+        "paths": {
+            // локальный алиас на свой src
+            "@/*": ["src/*"],
+
+            // общий shared из монорепы
+            "@mf/shared": ["../shared/src"],
+            "@mf/shared/*": ["../shared/src/*"]
+        }
+    },
+
+    "references": [
+        { "path": "../shared" }
+    ],
+    "include": ["src/**/*"],
+    "exclude": ["dist", "node_modules"]
+}

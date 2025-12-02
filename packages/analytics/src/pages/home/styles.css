@@ -1,0 +1,162 @@
+.analytics-home {
+    background: linear-gradient(
+            135deg,
+            var(--card-bg, #0f172a) 0%,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, var(--btn-primary-bg, #2563eb)) 100%
+    ) !important;
+    border: 1px solid color-mix(in srgb, var(--btn-primary-bg, #2563eb) 20%, transparent) !important;
+}
+
+.analytics-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.analytics-stat {
+    border: 1px solid color-mix(in srgb, var(--card-bg, #0f172a) 85%, var(--hover-bg, #1e293b));
+    background: linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--card-bg, #0f172a) 98%, transparent) 0%,
+            color-mix(in srgb, var(--hover-bg, #1e293b) 8%, transparent) 100%
+    );
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transition: left 0.8s;
+}
+
+.analytics-stat:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow:
+            0 20px 40px rgba(0, 0, 0, 0.25),
+            0 0 0 1px color-mix(in srgb, var(--btn-primary-bg, #2563eb) 30%, transparent);
+}
+
+.analytics-stat:hover::before {
+    left: 100%;
+}
+
+.analytics-stat:nth-child(1):hover {
+    border-color: color-mix(in srgb, #10b981 40%, transparent);
+}
+
+.analytics-stat:nth-child(2):hover {
+    border-color: color-mix(in srgb, #3b82f6 40%, transparent);
+}
+
+.analytics-stat:nth-child(3):hover {
+    border-color: color-mix(in srgb, #8b5cf6 40%, transparent);
+}
+
+.analytics-stat-label {
+    opacity: 0.8;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.analytics-stat-value {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.analytics-stat:nth-child(1) .analytics-stat-value {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.analytics-stat:nth-child(2) .analytics-stat-value {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.analytics-stat:nth-child(3) .analytics-stat-value {
+    background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.analytics-help-text {
+    opacity: 0.7;
+    margin: 2rem 0 0 0;
+    padding: 1.5rem;
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 15%, transparent);
+    border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--hover-bg, #1e293b) 30%, transparent);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.analytics-help-text:hover {
+    border-color: color-mix(in srgb, var(--btn-primary-bg, #2563eb) 40%, transparent);
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+}
+
+@media (max-width: 768px) {
+    .analytics-home-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .analytics-stat {
+        padding: 1.5rem;
+    }
+
+    .analytics-stat-value {
+        font-size: 2.5rem;
+    }
+}
+
+/* Контейнер для ролей внутри карточки */
+.analytics-roles-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    /* чтобы не было огромного 3rem как у чисел */
+    margin-top: 0.25rem;
+}
+
+/* Бейджи ролей */
+.analytics-role-badge {
+    background: color-mix(in srgb, var(--hover-bg, #1e293b) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--btn-primary-bg, #2563eb) 25%, transparent);
+    border-radius: 9999px;
+    padding: 0.25rem 0.7rem 0.35rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--text-color, #ffffff);
+    white-space: nowrap;
+}
+
+/* если ролей нет */
+.analytics-roles-empty {
+    opacity: 0.65;
+    font-size: 0.8rem;
+}

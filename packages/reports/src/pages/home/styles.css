@@ -1,0 +1,39 @@
+.reports-card-header { margin-bottom: 14px; }
+.reports-card-title { margin: 0 0 6px 0; font-size: 1.25rem; font-weight: 700; }
+.reports-card-subtitle { margin: 0; opacity: .8; }
+
+.reports-stat {
+    border: 1px solid color-mix(in srgb, var(--card-bg) 88%, var(--hover-bg));
+    background: color-mix(in srgb, var(--card-bg) 95%, transparent);
+    border-radius: 12px;
+    padding: 12px;
+}
+.reports-stat-label { opacity: .8; margin-bottom: 6px; }
+.reports-stat-value { font-size: 1.4rem; font-weight: 800; letter-spacing: .3px; }
+
+.reports-help-text { opacity: .8; margin-top: 6px; }
+
+/* контейнер для ролей */
+.reports-roles-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* бейдж роли */
+.reports-role-badge {
+    background: color-mix(in srgb, var(--hover-bg, #1f2937) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--btn-primary-bg, #2563eb) 25%, transparent);
+    border-radius: 9999px;
+    padding: 3px 10px 4px;
+    font-size: 0.65rem;
+    line-height: 1;
+    color: var(--text-color, #ffffff);
+    white-space: nowrap;
+}
+
+/* если ролей нет */
+.reports-roles-empty {
+    opacity: 0.6;
+    font-size: 0.75rem;
+}
